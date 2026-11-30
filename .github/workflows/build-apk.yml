@@ -1,4 +1,5 @@
 
+
 name: Build Fractal Explorer APK
 
 on:
@@ -15,8 +16,7 @@ jobs:
       - name: Extract Android project
         run: |
           unzip -q Fractal_Explorer_Android_V3_1_Master_Aligned.zip -d project
-          cd project/Fractal_Explorer_Android_V3_1
-          echo "PROJECT_DIR=$PWD" >> $GITHUB_ENV
+          echo "PROJECT_DIR=$GITHUB_WORKSPACE/project/Fractal_Explorer_Android_V3_1" >> $GITHUB_ENV
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -29,11 +29,12 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Accept Android SDK licenses
+        run: yes | sdkmanager --licenses || true
 
       - name: Install Android SDK components
-        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+        run: |
+          sdkmanager "platforms;android-36" "build-tools;36.0.0"
 
       - name: Install dependencies and prepare app
         run: |
